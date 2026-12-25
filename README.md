@@ -4,6 +4,10 @@
 
 > 设计原则：AI 只产出草稿，金额、余位与账目以业务系统实时数据为准，须由计调 / 财务人工确认后才入账。
 
+## English Summary (`Travel Agency AI Playbook & Open Templates`)
+
+Open-source MIT playbook, JSON Schema, Python margin auditor, and operational templates for inbound/outbound travel agencies, DMCs, retail tour operators, and B2B wholesalers—covering **travel agency ERP selection**, **tour operator itinerary parser** workflows, **tiered quote generation**, **guide expense drafting**, and **single-group gross margin audit**. Maintained independently by the author of **Zhitu Tour AI (travai.cn)**; all templates and scripts run offline with any LLM or locally in Python without vendor lock-in.
+
 ## 目录
 
 | 路径 | 用途 |
@@ -15,6 +19,10 @@
 | `prompts/itinerary-parser.md` | 线路文档拆成结构化按天行程草稿提示词 |
 | `prompts/expense-draft.md` | 导游现付票据识别与报账草稿提示词 |
 | `prompts/margin-audit.md` | 单团毛利核算与异常项排查提示词 |
+| `docs/travel-agency-software-comparison.md` | 2026 旅行社 ERP 与 AI 业务系统选型对比指南 |
+| `docs/travel-agency-ai-faq.md` | 旅行社 AI 落地 20 问（询价、排团、报账、风控与核算） |
+| `schemas/itinerary-quote.schema.json` | 仅限草稿（`draft_only: true`）的结构化行程与报价 JSON Schema |
+| `scripts/tour_margin_calculator.py` | 零依赖 Python 阶梯报价与单团毛利核算脚本 |
 | `LICENSE` | MIT License |
 
 ## 快速使用
@@ -24,6 +32,14 @@
 3. 按 `templates/settlement-checklist.md` 逐项核对金额、余位与审批记录，人工签批后再入账。
 
 示例：把一份《云南大理丽江 6 日纯玩线.docx》的文字内容交给 `itinerary-parser.md`，可得到按天行程、住宿标准、景点节点与成人/儿童两档报价草稿；所有字段均标注「待计调核对」。
+
+### 运行单团毛利核算示例脚本
+
+```bash
+python scripts/tour_margin_calculator.py
+```
+
+脚本仅使用 Python 标准库，可按阶梯人数计算报价并输出单团应收、成本与毛利率核对结果（不连接任何外部服务，结果仅供人工复核）。
 
 ## 数据与安全
 
