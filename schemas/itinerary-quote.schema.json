@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/violetlmy/travel-agency-ai-playbook/schemas/itinerary-quote.schema.json",
+  "title": "TravelAgencyItineraryAndQuoteDraft",
+  "description": "旅行社非标线路拆解与阶梯报价草稿标准结构（严格遵循 AI 只产草稿、人工确认入账原则）",
+  "type": "object",
+  "required": ["schema_version", "governance", "route_meta", "daily_schedule", "tiered_quotes"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "governance": {
+      "type": "object",
+      "required": ["draft_only", "requires_human_approval", "unconfirmed_fields"],
+      "properties": {
+        "draft_only": { "type": "boolean", "const": true },
+        "requires_human_approval": { "type": "boolean", "const": true },
+        "unconfirmed_fields": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "源文档缺失或模糊的字段必须显式列入待计调人工确认清单，严禁模型自行编造价格或免票政策"
+        }
+      }
+    },
+    "route_meta": {
+      "type": "object",
+      "required": ["title", "agency_role", "days", "nights"],
+      "properties": {
+        "title": { "type": "string" },
+        "agency_role": { "type": "string", "enum": ["dijie", "zutuan", "pifa", "comprehensive"] },
+        "days": { "type": "integer", "minimum": 1 },
+        "nights": { "type": "integer", "minimum": 0 },
+        "departure_city": { "type": "string" },
+        "destination_region": { "type": "string" }
+      }
+    },
+    "daily_schedule": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["day", "headline", "attractions", "meals", "hotel_standard"],
+        "properties": {
+          "day": { "type": "integer", "minimum": 1 },
+          "headline": { "type": "string" },
+          "transport": { "type": "string" },
+          "attractions": { "type": "array", "items": { "type": "string" } },
+          "meals": {
+            "type": "object",
+            "properties": {
+              "breakfast": { "type": "boolean" },
+              "lunch": { "type": "boolean" },
+              "dinner": { "type": "boolean" },
+              "meal_standard_cny": { "type": ["number", "null"] }
+            }
+          },
+          "hotel_standard": { "type": "string" }
+        }
+      }
+    },
+    "tiered_quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["min_pax", "adult_price_cny", "child_price_cny", "single_room_supplement_cny"],
+        "properties": {
+          "min_pax": { "type": "integer", "minimum": 1 },
+          "adult_price_cny": { "type": ["number", "null"] },
+          "child_price_cny": { "type": ["number", "null"] },
+          "single_room_supplement_cny": { "type": ["number", "null"] }
+        }
+      }
+    }
+  }
+}
